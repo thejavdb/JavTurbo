@@ -17,11 +17,12 @@ JavTurbo is a desktop app for scanning local JAV video files, fetching metadata,
 - Support split videos with grouped processing, one metadata request, and one output folder per title
 - Concurrent metadata scraping — faster than mdcx, mdcng, and metatube
 - High-resolution cover fetching for DMM/Fanza and MGS, with automatic fallback to standard resolution
-- Manual cover cropping: crop the downloaded fullcover image and overwrite the frontcover when the automatic crop is not accurate
+- Corner watermarks for `poster` and `thumb` (Chinese subtitles and version badges: LTX, Cracked, Leaked, Uncensored), with three layout styles and live preview
+- Configurable tag rules matching directory path, filename, or filename suffixes to automatically write NFO tags and drive cover watermarks
+- Manual cover cropping: drag and resize the crop area on the downloaded full cover, customize and preview corner watermarks directly in the crop dialog, and update `poster`, `thumb`, and `fanart` together
 - Duplicate ID protection for invalid duplicates that are not named as split parts
 - Configurable folder, filename, and NFO title naming templates
 - Download selected assets: poster, thumb, fanart, trailer, NFO, extrafanart, behind-the-scenes
-- Optional `ffmpeg` conversion for behind-the-scenes MP4 output
 - Post-scrape cleanup: delete files by extension or size, remove empty folders
 - Realtime progress bar and structured runtime logs with per-scrape log files
 - Console page with timeline view, by-movie grouping, level filters, and search
@@ -30,7 +31,6 @@ JavTurbo is a desktop app for scanning local JAV video files, fetching metadata,
 ## Prerequisites
 
 - Windows uses the Microsoft Edge WebView2 Runtime. The normal setup installs it automatically when it is missing. Before using the portable edition, install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) if it is not already available. Most current Windows 10 and Windows 11 systems already include it.
-- Optional: `ffmpeg` in PATH — only required for behind-the-scenes MP4 conversion
 
 ## Editions
 
@@ -58,8 +58,10 @@ Open **Settings** and configure:
 - **Success output folder** — where processed videos and assets will be moved
 - **Failed output folder** — where videos that could not be processed will be moved
 - **Download types** — choose which assets to download (poster, thumb, fanart, trailer, NFO, extrafanart, behind-the-scenes)
+- **Watermark** — choose whether to apply corner watermarks to `poster` and/or `thumb`, enable the subtitle badge (`中文字幕`) and version badges (`LTX`, `Cracked`, `Leaked`, `Uncensored` — mutually exclusive, matched in priority order), and select a placement layout (`Clockwise`, `Single Corner`, or `By Category`) with live preview
+- **Tag rules** — group case-insensitive matching conditions (`Path Contains`, `Filename Contains`, `Filename Suffix`) under each tag name; matched tags are written to NFO `<tag>` elements and used for watermark matching
 - **Naming rules** — folder pattern, filename pattern, NFO title pattern
-- **Concurrency** — number of parallel download and ffmpeg workers
+- **Concurrency** — number of parallel download workers
 
 The media folder, success output folder, and failed output folder must be three separate folder trees. Do not set any of them as a parent or child folder of another one, otherwise scanning, moving, or cleanup can affect the wrong files.
 
@@ -101,7 +103,11 @@ Click any movie card to open the viewer:
 - Description below
 - Trailer (with cover thumbnail and play button), frontcover, and sample images in a grid below
 - Click any image or the trailer to open a fullscreen lightbox — use arrow buttons to navigate
-- Use **Crop Cover** to manually crop the downloaded fullcover into the frontcover file. This is useful when the automatic frontcover crop is off and you want to overwrite it with a better crop.
+- Use **Crop Cover** on a scraped movie when the automatic frontcover crop is off or you want to adjust its corner badges:
+  - Uses the downloaded `fanart` (or `thumb` as fallback) as the source image
+  - Drag or resize the crop box over the full cover, or click **Reset** to restore the default crop area
+  - Customize the subtitle and version watermarks directly in the dialog with a live preview inside the crop box
+  - Saving writes the cropped `poster` with the selected watermarks and updates `thumb` and `fanart` accordingly (while keeping `fanart` clean without watermarks)
 
 ### 5. Console
 
